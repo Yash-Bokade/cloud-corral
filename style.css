@@ -1,3 +1,6 @@
+@font-face{font-family:'Lilita One';font-weight:400;font-display:swap;src:url('./vendor/lilita-one-400.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url('./vendor/nunito-800.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-weight:900;font-display:swap;src:url('./vendor/nunito-900.woff2') format('woff2')}
 *{box-sizing:border-box}
 :root{--ink:#142645;--title:'Lilita One','Arial Rounded MT Bold',system-ui,sans-serif;--body:Nunito,system-ui,sans-serif;--pad:clamp(16px,2.7vmin,40px);color:var(--ink);font:900 16px var(--body)}
 body{margin:0;overflow:hidden;background:#069af8;overscroll-behavior:none;user-select:none}
