@@ -1,7 +1,8 @@
 // Decorative meshes are built once. Repeated forms share instanced draws.
 function makePasture(T, canvas, labels) {
   const {sin,cos,PI,abs,hypot}=Math, tau=2*PI
-  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'})
+  const eco=new URLSearchParams(location.search).has('eco')
+  const renderer=new T.WebGLRenderer({canvas,antialias:!eco,alpha:true,powerPreference:'high-performance'})
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(49,1,.12,180)
   const sun=new T.DirectionalLight(0xfff1ce,2.22)
   sun.position.set(-18,32,12)
@@ -9,8 +10,8 @@ function makePasture(T, canvas, labels) {
   const rim=new T.DirectionalLight(0xfff5cb,1.1)
   rim.position.set(4,5,-16); scene.add(rim)
   scene.fog=new T.FogExp2(0x98e5ff,.0137)
-  const ballGeo=new T.SphereGeometry(1,14,10), boxGeo=new T.BoxGeometry(1,1,1)
-  const drumGeo=new T.CylinderGeometry(1,1,1,20), puffGeo=new T.SphereGeometry(1,9,7)
+  const ballGeo=new T.SphereGeometry(1,eco?7:14,eco?5:10), boxGeo=new T.BoxGeometry(1,1,1)
+  const drumGeo=new T.CylinderGeometry(1,1,1,20), puffGeo=new T.SphereGeometry(1,eco?5:9,eco?3:7)
   const wheelGeo=new T.TorusGeometry(1,.065,6,32)
   const plain=new T.MeshLambertMaterial(), unlit=new T.MeshBasicMaterial()
   const group=(par,x=0,y=0,z=0)=>{
@@ -154,7 +155,7 @@ function makePasture(T, canvas, labels) {
   }
   const mark=shape(props,new T.TorusGeometry(3.31,.068,6,72),0xfff981,0,.095,0,1,1,1,unlit)
   mark.rotation.x=PI/2
-  for(let i=0;i<250;i++){
+  for(let i=0;i<(eco?55:250);i++){
     const a=rand()*tau,r=4.3+rand()*12.3,x=sin(a)*r,z=cos(a)*r
     for(let j=0;j<3;j++)puff(props,pick([0x559d32,0xb8da44,0x53ae33]),x+j*.068,.066,z,.047,.115+rand()*.068,.034).rotation.z=(1-j)*.37
     if(i%3===0){
@@ -164,7 +165,7 @@ function makePasture(T, canvas, labels) {
     }
   }
   // Beyond the rim, neighboring sky farms and a sea of clouds.
-  for(let i=0;i<22;i++){
+  for(let i=0;i<(eco?8:22);i++){
     const a=i*2.4, r=29+rand()*25
     const island=group(sky,r*sin(a),-4-rand()*8,r*cos(a))
     island.scale.setScalar(.45+rand()*.74)
@@ -180,7 +181,7 @@ function makePasture(T, canvas, labels) {
       }
     }else tree(island,-1.5,0,-.5,1.3)
   }
-  for(let i=0;i<132;i++){
+  for(let i=0;i<(eco?24:132);i++){
     const a=rand()*tau,r=25+rand()*55
     const c=group(sky,r*sin(a),-6-rand()*14,r*cos(a))
     for(let j=0;j<7;j++)puff(c,0xfffaff,rand()*10-5,rand()*3,rand()*6-3,2+rand()*4,2+rand()*3,3+rand()*2)
@@ -281,7 +282,7 @@ function makePasture(T, canvas, labels) {
   function fit(){
     const width=canvas.clientWidth,height=canvas.clientHeight
     if(w===width&&h===height)return
-    w=width;h=height;pixel=Math.min(window.devicePixelRatio||1,1.65,2000/w)
+    w=width;h=height;pixel=Math.min(window.devicePixelRatio||1,eco?.72:1.65,2000/w)
     renderer.setPixelRatio(pixel); renderer.setSize(w,h,false)
     labels.width=w*pixel; labels.height=h*pixel; ui.setTransform(pixel,0,0,pixel,0,0)
     camera.aspect=w/h;camera.updateProjectionMatrix()

@@ -1,0 +1,1 @@
+{"name":"cloud-corral","private":true,"version":"1.0.0","scripts":{"start":"node server.cjs"},"dependencies":{"ws":"8.23.2"}}
